@@ -1,0 +1,14 @@
+/Users/thor3/Documents/rpgp-wasmcopy-copy2/target/wasm32-unknown-unknown/release/deps/serde-947450843310cd9a.d: /Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/lib.rs /Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/integer128.rs /Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/mod.rs /Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/de.rs /Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/ser.rs /Users/thor3/Documents/rpgp-wasmcopy-copy2/target/wasm32-unknown-unknown/release/build/serde-4e3f51cc667653d8/out/private.rs
+
+/Users/thor3/Documents/rpgp-wasmcopy-copy2/target/wasm32-unknown-unknown/release/deps/libserde-947450843310cd9a.rlib: /Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/lib.rs /Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/integer128.rs /Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/mod.rs /Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/de.rs /Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/ser.rs /Users/thor3/Documents/rpgp-wasmcopy-copy2/target/wasm32-unknown-unknown/release/build/serde-4e3f51cc667653d8/out/private.rs
+
+/Users/thor3/Documents/rpgp-wasmcopy-copy2/target/wasm32-unknown-unknown/release/deps/libserde-947450843310cd9a.rmeta: /Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/lib.rs /Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/integer128.rs /Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/mod.rs /Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/de.rs /Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/ser.rs /Users/thor3/Documents/rpgp-wasmcopy-copy2/target/wasm32-unknown-unknown/release/build/serde-4e3f51cc667653d8/out/private.rs
+
+/Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/lib.rs:
+/Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/integer128.rs:
+/Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/mod.rs:
+/Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/de.rs:
+/Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/ser.rs:
+/Users/thor3/Documents/rpgp-wasmcopy-copy2/target/wasm32-unknown-unknown/release/build/serde-4e3f51cc667653d8/out/private.rs:
+
+# env-dep:OUT_DIR=/Users/thor3/Documents/rpgp-wasmcopy-copy2/target/wasm32-unknown-unknown/release/build/serde-4e3f51cc667653d8/out

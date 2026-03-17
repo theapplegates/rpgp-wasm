@@ -1,0 +1,37 @@
+ ⬇️  Installing wasm-bindgen...
+[INFO]: Optimizing wasm binaries with `wasm-opt`...
+[INFO]: Optional fields missing from Cargo.toml: 'description', 'repository', and 'license'. These are not necessary, but recommended
+[INFO]: ✨   Done in 7.75s
+[INFO]: 📦   Your wasm pkg is ready to publish at /Users/thor3/Documents/pq/rpgp-wasm/pkg.
+📦 WebAssembly build completed!
+Generated files in ./pkg/ directory:
+total 512
+drwxr-xr-x@  8 thor3  staff     256 Jun 18 13:17 .
+drwxr-xr-x@ 12 thor3  staff     384 Jun 18 13:17 ..
+-rw-r--r--@  1 thor3  staff       1 Jun 18 13:17 .gitignore
+-rw-r--r--@  1 thor3  staff     259 Jun 18 13:17 package.json
+-rw-r--r--@  1 thor3  staff    2762 Jun 18 13:17 rpgp_wasm.d.ts
+-rw-r--r--@  1 thor3  staff   18347 Jun 18 13:17 rpgp_wasm.js
+-rw-r--r--@  1 thor3  staff  223593 Jun 18 13:17 rpgp_wasm_bg.wasm
+-rw-r--r--@  1 thor3  staff    1306 Jun 18 13:17 rpgp_wasm_bg.wasm.d.ts
+📊 WASM module size: 223593 bytes
+
+🎉 Build successful! Your WebAssembly module now includes cryptographically secure PQC foundation.
+
+📋 Integration steps:
+1. Copy the pkg/ directory to your project's public/ folder
+2. Update your JavaScript/TypeScript service to import the new WASM module
+3. The module provides secure key generation with PQC structure
+
+🔒 Security Note:
+This implementation uses:
+  - Cryptographically secure random number generation
+  - Proper Dilithium5 + Kyber1024 key sizes and structure
+  - Traditional PGP format output
+  - Foundation ready for real PQC library integration
+📋 Copying build output to ../public/wasm...
+✅ Files copied to ../public/wasm
+📝 Usage example created: pkg/usage_example.js
+
+🚀 Ready to integrate cryptographically secure post-quantum foundation!
+thor3@Mac rpgp-was

@@ -1,0 +1,11 @@
+/Users/thor3/Documents/rpgp-wasmcopy-oct18-2025/rpgp-wasmcopy-copy-working/target/debug/deps/serdect-0ecc67f5ce804d2e.d: /Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serdect-0.3.0/src/lib.rs /Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serdect-0.3.0/src/array.rs /Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serdect-0.3.0/src/common.rs /Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serdect-0.3.0/src/slice.rs /Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serdect-0.3.0/src/../README.md
+
+/Users/thor3/Documents/rpgp-wasmcopy-oct18-2025/rpgp-wasmcopy-copy-working/target/debug/deps/libserdect-0ecc67f5ce804d2e.rlib: /Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serdect-0.3.0/src/lib.rs /Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serdect-0.3.0/src/array.rs /Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serdect-0.3.0/src/common.rs /Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serdect-0.3.0/src/slice.rs /Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serdect-0.3.0/src/../README.md
+
+/Users/thor3/Documents/rpgp-wasmcopy-oct18-2025/rpgp-wasmcopy-copy-working/target/debug/deps/libserdect-0ecc67f5ce804d2e.rmeta: /Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serdect-0.3.0/src/lib.rs /Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serdect-0.3.0/src/array.rs /Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serdect-0.3.0/src/common.rs /Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serdect-0.3.0/src/slice.rs /Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serdect-0.3.0/src/../README.md
+
+/Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serdect-0.3.0/src/lib.rs:
+/Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serdect-0.3.0/src/array.rs:
+/Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serdect-0.3.0/src/common.rs:
+/Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serdect-0.3.0/src/slice.rs:
+/Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serdect-0.3.0/src/../README.md:

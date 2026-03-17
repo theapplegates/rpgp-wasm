@@ -1,0 +1,35 @@
+[package]
+name = "rpgp-wasm"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+wasm-bindgen = "0.2"
+js-sys = "0.3"
+web-sys = { version = "0.3", features = ["console"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+console_error_panic_hook = "0.1"
+hex = "0.4"
+chrono = { version = "0.4", features = ["serde", "wasm-bindgen"] }
+
+# Random number generation for WASM
+getrandom = { version = "0.2", features = ["js"] }
+rand = { version = "0.8", default-features = false, features = ["getrandom"] }
+rand_chacha = "0.3"
+smallvec = "1.0"
+
+# rpgp (pgp crate) with post-quantum cryptography support (draft-ietf-openpgp-pqc-12)
+pgp = { git = "https://github.com/rpgp/rpgp", default-features = false, features = ["draft-pqc", "wasm"] }
+
+# Cryptographic utilities
+sha3 = "0.10"
+base64 = "0.22"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1

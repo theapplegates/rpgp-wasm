@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>rpgp-wasm Post-Quantum Cryptography Test</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+        }
+        .container {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        .section {
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        .section h2 {
+            margin-top: 0;
+            color: #667eea;
+        }
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin: 5px;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        button:active {
+            transform: translateY(0);
+        }
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        textarea {
+            width: 100%;
+            min-height: 150px;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            resize: vertical;
+            box-sizing: border-box;
+        }
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            margin: 5px 0;
+            box-sizing: border-box;
+        }
+        .output {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            max-height: 400px;
+            overflow-y: auto;
+            margin-top: 10px;
+        }
+        .success {
+            color: #4caf50;
+            font-weight: bold;
+        }
+        .error {
+            color: #f44336;
+            font-weight: bold;
+        }
+        .info {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .algorithm-badge {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            margin: 5px 5px 5px 0;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .stat-card {
+            background: white;
+            padding: 15px;
+            border-radius: 6px;
+            border: 2px solid #e0e0e0;
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #667eea;
+        }
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #667eea;
+            font-weight: bold;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #555;
+        }
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔐 Post-Quantum Cryptography Test Suite</h1>
+        <div class="subtitle">
+            rpgp-wasm with SLH-DSA-256s + ML-KEM-1024-X448
+        </div>
+
+        <div class="info">
+            <strong>🛡️ Quantum-Resistant Algorithms:</strong><br>
+            <span class="algorithm-badge">SLH-DSA-SHAKE-256s</span>
+            <span class="algorithm-badge">ML-KEM-1024 + X448</span>
+            <span class="algorithm-badge">SHA3-512</span>
+            <span class="algorithm-badge">RFC 9580 v6</span>
+        </div>
+
+        <div id="loading" class="loading">
+            ⏳ Loading WebAssembly module...
+        </div>
+
+        <div id="content" style="display: none;">
+            <!-- Algorithm Information -->
+            <div class="section">
+                <h2>📊 Algorithm Information</h2>
+                <button onclick="showAlgorithmInfo()">Show Algorithm Details</button>
+                <div id="algorithmInfo" class="output" style="display: none;"></div>
+            </div>
+
+            <!-- Key Generation -->
+            <div class="section">
+                <h2>🔑 Key Generation</h2>
+                <label for="userId">User ID (Name &lt;email@example.com&gt;):</label>
+                <input type="text" id="userId" value="Test User <test@example.com>" placeholder="Your Name <email@example.com>">
+
+                <label for="passphrase">Passphrase:</label>
+                <input type="password" id="passphrase" value="test123" placeholder="Enter passphrase">
+
+                <div class="button-group">
+                    <button onclick="generateKeyPair()">Generate PQC Key Pair</button>
+                    <button onclick="clearKeyPair()">Clear Keys</button>
+                </div>
+
+                <div id="keyGenStats" class="stats" style="display: none;"></div>
+
+                <label>Private Key (Armored):</label>
+                <textarea id="privateKey" readonly placeholder="Private key will appear here..."></textarea>
+
+                <label>Public Key (Armored):</label>
+                <textarea id="publicKey" readonly placeholder="Public key will appear here..."></textarea>
+
+                <div id="keyGenOutput" class="output" style="display: none;"></div>
+            </div>
+
+            <!-- Encryption/Decryption -->
+            <div class="section">
+                <h2>🔒 Encryption & Decryption</h2>
+
+                <label for="plaintext">Message to Encrypt:</label>
+                <textarea id="plaintext" placeholder="Enter your message here...">Hello, Post-Quantum World! This message is encrypted with ML-KEM-1024 + X448.</textarea>
+
+                <div class="button-group">
+                    <button onclick="encryptMessage()">Encrypt Message</button>
+                    <button onclick="decryptMessage()">Decrypt Message</button>
+                </div>
+
+                <label>Ciphertext (Armored):</label>
+                <textarea id="ciphertext" readonly placeholder="Encrypted message will appear here..."></textarea>
+
+                <label>Decrypted Message:</label>
+                <textarea id="decrypted" readonly placeholder="Decrypted message will appear here..."></textarea>
+
+                <div id="encryptOutput" class="output" style="display: none;"></div>
+            </div>
+
+            <!-- Signing/Verification -->
+            <div class="section">
+                <h2>✍️ Signing & Verification</h2>
+
+                <label for="messageToSign">Message to Sign:</label>
+                <textarea id="messageToSign" placeholder="Enter message to sign...">This message is signed with SLH-DSA-SHAKE-256s using SHA3-512.</textarea>
+
+                <div class="button-group">
+                    <button onclick="signMessage()">Sign Message (Inline)</button>
+                    <button onclick="createDetachedSignature()">Create Detached Signature</button>
+                    <button onclick="verifySignature()">Verify Signature</button>
+                </div>
+
+                <label>Signed Message / Signature:</label>
+                <textarea id="signedMessage" placeholder="Signed message or detached signature will appear here..."></textarea>
+
+                <div id="signOutput" class="output" style="display: none;"></div>
+            </div>
+
+            <!-- Public Key Validation -->
+            <div class="section">
+                <h2>✅ Public Key Validation</h2>
+
+                <label for="keyToValidate">Public Key to Validate:</label>
+                <textarea id="keyToValidate" placeholder="Paste an armored public key here..."></textarea>
+
+                <button onclick="validatePublicKey()">Validate Public Key</button>
+
+                <div id="validateOutput" class="output" style="display: none;"></div>
+            </div>
+
+            <!-- Console Output -->
+            <div class="section">
+                <h2>📝 Console Output</h2>
+                <button onclick="clearConsole()">Clear Console</button>
+                <div id="console" class="output"></div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import init, * as wasm from './pkg/rpgp_wasm.js';
+
+        let wasmModule = null;
+
+        // Initialize WASM
+        async function initWasm() {
+            try {
+                await init();
+                wasmModule = wasm;
+                log('✅ WebAssembly module loaded successfully', 'success');
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('content').style.display = 'block';
+            } catch (error) {
+                log('❌ Error loading WASM: ' + error.message, 'error');
+            }
+        }
+
+        function log(message, type = 'info') {
+            const console = document.getElementById('console');
+            const timestamp = new Date().toLocaleTimeString();
+            const className = type === 'success' ? 'success' : type === 'error' ? 'error' : '';
+            console.innerHTML += `<span class="${className}">[${timestamp}] ${message}</span>\n`;
+            console.scrollTop = console.scrollHeight;
+        }
+
+        window.showAlgorithmInfo = function() {
+            try {
+                const info = wasmModule.get_algorithm_info();
+                const infoObj = JSON.parse(info);
+                document.getElementById('algorithmInfo').textContent = JSON.stringify(infoObj, null, 2);
+                document.getElementById('algorithmInfo').style.display = 'block';
+                log('✅ Algorithm information retrieved', 'success');
+            } catch (error) {
+                log('❌ Error getting algorithm info: ' + error.message, 'error');
+            }
+        };
+
+        window.generateKeyPair = async function() {
+            const userId = document.getElementById('userId').value;
+            const passphrase = document.getElementById('passphrase').value;
+
+            if (!userId) {
+                log('❌ Please enter a User ID', 'error');
+                return;
+            }
+
+            try {
+                log('🔄 Generating post-quantum key pair...');
+                const startTime = performance.now();
+
+                const params = JSON.stringify({
+                    user_id: userId,
+                    passphrase: passphrase
+                });
+
+                const result = wasmModule.generate_key_pair(params);
+                const keyPair = JSON.parse(result);
+
+                const endTime = performance.now();
+                const duration = (endTime - startTime).toFixed(2);
+
+                document.getElementById('privateKey').value = keyPair.private_key_armored;
+                document.getElementById('publicKey').value = keyPair.public_key_armored;
+
+                // Show stats
+                const statsHtml = `
+                    <div class="stat-card">
+                        <div class="stat-value">${keyPair.algorithm}</div>
+                        <div class="stat-label">Algorithm</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${keyPair.key_id.substring(0, 16)}...</div>
+                        <div class="stat-label">Key ID</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${duration}ms</div>
+                        <div class="stat-label">Generation Time</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${(keyPair.private_key_armored.length / 1024).toFixed(1)} KB</div>
+                        <div class="stat-label">Private Key Size</div>
+                    </div>
+                `;
+                document.getElementById('keyGenStats').innerHTML = statsHtml;
+                document.getElementById('keyGenStats').style.display = 'grid';
+
+                const output = `✅ Key pair generated successfully!
+Fingerprint: ${keyPair.fingerprint}
+User ID: ${keyPair.user_id}
+Algorithm: ${keyPair.algorithm}
+Created: ${keyPair.created_at}
+Generation time: ${duration}ms`;
+
+                document.getElementById('keyGenOutput').textContent = output;
+                document.getElementById('keyGenOutput').style.display = 'block';
+
+                log(`✅ Key pair generated in ${duration}ms`, 'success');
+            } catch (error) {
+                log('❌ Error generating key pair: ' + error.message, 'error');
+                document.getElementById('keyGenOutput').textContent = '❌ Error: ' + error.message;
+                document.getElementById('keyGenOutput').style.display = 'block';
+            }
+        };
+
+        window.clearKeyPair = function() {
+            document.getElementById('privateKey').value = '';
+            document.getElementById('publicKey').value = '';
+            document.getElementById('keyGenOutput').style.display = 'none';
+            document.getElementById('keyGenStats').style.display = 'none';
+            log('🗑️ Keys cleared');
+        };
+
+        window.encryptMessage = function() {
+            const publicKey = document.getElementById('publicKey').value;
+            const plaintext = document.getElementById('plaintext').value;
+
+            if (!publicKey || !plaintext) {
+                log('❌ Please generate keys and enter a message first', 'error');
+                return;
+            }
+
+            try {
+                log('🔄 Encrypting message with ML-KEM-1024 + X448...');
+                const startTime = performance.now();
+
+                const params = JSON.stringify({
+                    recipient_key_armored: publicKey,
+                    plaintext: plaintext
+                });
+
+                const ciphertext = wasmModule.encrypt_message(params);
+                document.getElementById('ciphertext').value = ciphertext;
+
+                const endTime = performance.now();
+                const duration = (endTime - startTime).toFixed(2);
+
+                const output = `✅ Message encrypted successfully!
+Encryption time: ${duration}ms
+Ciphertext size: ${ciphertext.length} bytes`;
+
+                document.getElementById('encryptOutput').textContent = output;
+                document.getElementById('encryptOutput').style.display = 'block';
+
+                log(`✅ Message encrypted in ${duration}ms`, 'success');
+            } catch (error) {
+                log('❌ Error encrypting: ' + error.message, 'error');
+                document.getElementById('encryptOutput').textContent = '❌ Error: ' + error.message;
+                document.getElementById('encryptOutput').style.display = 'block';
+            }
+        };
+
+        window.decryptMessage = function() {
+            const privateKey = document.getElementById('privateKey').value;
+            const passphrase = document.getElementById('passphrase').value;
+            const ciphertext = document.getElementById('ciphertext').value;
+
+            if (!privateKey || !ciphertext) {
+                log('❌ Please encrypt a message first', 'error');
+                return;
+            }
+
+            try {
+                log('🔄 Decrypting message...');
+                const startTime = performance.now();
+
+                const params = JSON.stringify({
+                    private_key_armored: privateKey,
+                    passphrase: passphrase,
+                    ciphertext: ciphertext
+                });
+
+                const decrypted = wasmModule.decrypt_message(params);
+                document.getElementById('decrypted').value = decrypted;
+
+                const endTime = performance.now();
+                const duration = (endTime - startTime).toFixed(2);
+
+                const output = `✅ Message decrypted successfully!
+Decryption time: ${duration}ms`;
+
+                document.getElementById('encryptOutput').textContent = output;
+                document.getElementById('encryptOutput').style.display = 'block';
+
+                log(`✅ Message decrypted in ${duration}ms`, 'success');
+            } catch (error) {
+                log('❌ Error decrypting: ' + error.message, 'error');
+                document.getElementById('encryptOutput').textContent = '❌ Error: ' + error.message;
+                document.getElementById('encryptOutput').style.display = 'block';
+            }
+        };
+
+        window.signMessage = function() {
+            const privateKey = document.getElementById('privateKey').value;
+            const passphrase = document.getElementById('passphrase').value;
+            const message = document.getElementById('messageToSign').value;
+
+            if (!privateKey || !message) {
+                log('❌ Please generate keys and enter a message', 'error');
+                return;
+            }
+
+            try {
+                log('🔄 Signing message with SLH-DSA-256s...');
+                const startTime = performance.now();
+
+                const params = JSON.stringify({
+                    private_key_armored: privateKey,
+                    passphrase: passphrase,
+                    message: message
+                });
+
+                const signed = wasmModule.sign_message(params);
+                document.getElementById('signedMessage').value = signed;
+
+                const endTime = performance.now();
+                const duration = (endTime - startTime).toFixed(2);
+
+                const output = `✅ Message signed successfully!
+Signing time: ${duration}ms
+Signature size: ~29 KB (SLH-DSA-256s small variant)`;
+
+                document.getElementById('signOutput').textContent = output;
+                document.getElementById('signOutput').style.display = 'block';
+
+                log(`✅ Message signed in ${duration}ms`, 'success');
+            } catch (error) {
+                log('❌ Error signing: ' + error.message, 'error');
+                document.getElementById('signOutput').textContent = '❌ Error: ' + error.message;
+                document.getElementById('signOutput').style.display = 'block';
+            }
+        };
+
+        window.createDetachedSignature = function() {
+            const privateKey = document.getElementById('privateKey').value;
+            const passphrase = document.getElementById('passphrase').value;
+            const message = document.getElementById('messageToSign').value;
+
+            if (!privateKey || !message) {
+                log('❌ Please generate keys and enter a message', 'error');
+                return;
+            }
+
+            try {
+                log('🔄 Creating detached signature...');
+                const startTime = performance.now();
+
+                const params = JSON.stringify({
+                    private_key_armored: privateKey,
+                    passphrase: passphrase,
+                    message: message
+                });
+
+                const signature = wasmModule.create_detached_signature(params);
+                document.getElementById('signedMessage').value = signature;
+
+                const endTime = performance.now();
+                const duration = (endTime - startTime).toFixed(2);
+
+                const output = `✅ Detached signature created!
+Signing time: ${duration}ms`;
+
+                document.getElementById('signOutput').textContent = output;
+                document.getElementById('signOutput').style.display = 'block';
+
+                log(`✅ Detached signature created in ${duration}ms`, 'success');
+            } catch (error) {
+                log('❌ Error creating signature: ' + error.message, 'error');
+                document.getElementById('signOutput').textContent = '❌ Error: ' + error.message;
+                document.getElementById('signOutput').style.display = 'block';
+            }
+        };
+
+        window.verifySignature = function() {
+            const publicKey = document.getElementById('publicKey').value;
+            const signedMessage = document.getElementById('signedMessage').value;
+
+            if (!publicKey || !signedMessage) {
+                log('❌ Please generate keys and sign a message first', 'error');
+                return;
+            }
+
+            try {
+                log('🔄 Verifying signature...');
+                const startTime = performance.now();
+
+                const params = JSON.stringify({
+                    public_key_armored: publicKey,
+                    signed_message: signedMessage
+                });
+
+                const result = wasmModule.verify_message(params);
+                const verification = JSON.parse(result);
+
+                const endTime = performance.now();
+                const duration = (endTime - startTime).toFixed(2);
+
+                const output = verification.is_valid
+                    ? `✅ ${verification.message}\nVerification time: ${duration}ms`
+                    : `❌ Signature verification failed`;
+
+                document.getElementById('signOutput').textContent = output;
+                document.getElementById('signOutput').style.display = 'block';
+
+                log(`✅ Signature verified in ${duration}ms`, 'success');
+            } catch (error) {
+                log('❌ Error verifying: ' + error.message, 'error');
+                document.getElementById('signOutput').textContent = '❌ Error: ' + error.message;
+                document.getElementById('signOutput').style.display = 'block';
+            }
+        };
+
+        window.validatePublicKey = function() {
+            const keyToValidate = document.getElementById('keyToValidate').value || document.getElementById('publicKey').value;
+
+            if (!keyToValidate) {
+                log('❌ Please paste a public key to validate', 'error');
+                return;
+            }
+
+            try {
+                log('🔄 Validating public key...');
+                const result = wasmModule.validate_public_key(keyToValidate);
+                const validation = JSON.parse(result);
+
+                let output;
+                if (validation.valid) {
+                    output = `✅ Public key is valid!
+Key ID: ${validation.key_id}
+Fingerprint: ${validation.fingerprint}
+Algorithm: ${validation.algorithm}
+Version: ${validation.version}`;
+                } else {
+                    output = `❌ Invalid public key: ${validation.error}`;
+                }
+
+                document.getElementById('validateOutput').textContent = output;
+                document.getElementById('validateOutput').style.display = 'block';
+
+                log(validation.valid ? '✅ Public key validated' : '❌ Invalid public key', validation.valid ? 'success' : 'error');
+            } catch (error) {
+                log('❌ Error validating: ' + error.message, 'error');
+                document.getElementById('validateOutput').textContent = '❌ Error: ' + error.message;
+                document.getElementById('validateOutput').style.display = 'block';
+            }
+        };
+
+        window.clearConsole = function() {
+            document.getElementById('console').innerHTML = '';
+        };
+
+        // Initialize on load
+        initWasm();
+    </script>
+</body>
+</html>

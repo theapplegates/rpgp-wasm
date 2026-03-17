@@ -1,0 +1,10 @@
+/Users/thor3/Documents/rpgp-wasmcopy-oct18-2025/rpgp-wasmcopy-copy-working/target/debug/deps/buffer_redux-a25ad61ab855f561.d: /Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/buffer-redux-1.0.2/src/lib.rs /Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/buffer-redux-1.0.2/src/buffer/mod.rs /Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/buffer-redux-1.0.2/src/buffer/std_buf.rs /Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/buffer-redux-1.0.2/src/policy.rs
+
+/Users/thor3/Documents/rpgp-wasmcopy-oct18-2025/rpgp-wasmcopy-copy-working/target/debug/deps/libbuffer_redux-a25ad61ab855f561.rlib: /Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/buffer-redux-1.0.2/src/lib.rs /Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/buffer-redux-1.0.2/src/buffer/mod.rs /Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/buffer-redux-1.0.2/src/buffer/std_buf.rs /Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/buffer-redux-1.0.2/src/policy.rs
+
+/Users/thor3/Documents/rpgp-wasmcopy-oct18-2025/rpgp-wasmcopy-copy-working/target/debug/deps/libbuffer_redux-a25ad61ab855f561.rmeta: /Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/buffer-redux-1.0.2/src/lib.rs /Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/buffer-redux-1.0.2/src/buffer/mod.rs /Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/buffer-redux-1.0.2/src/buffer/std_buf.rs /Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/buffer-redux-1.0.2/src/policy.rs
+
+/Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/buffer-redux-1.0.2/src/lib.rs:
+/Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/buffer-redux-1.0.2/src/buffer/mod.rs:
+/Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/buffer-redux-1.0.2/src/buffer/std_buf.rs:
+/Users/thor3/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/buffer-redux-1.0.2/src/policy.rs:

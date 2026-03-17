@@ -1,0 +1,1 @@
+{"rustc":9783247635632824192,"features":"","declared_features":"","target":0,"profile":0,"path":0,"deps":[[10012205734978813886,"build_script_build",false,10768041472385392542]],"local":[{"RerunIfChanged":{"output":"debug/build/libm-c93b7957ced3a2a1/output","paths":["build.rs","configure.rs"]}}],"rustflags":["-L/opt/homebrew/opt/openssl@3/lib"],"config":0,"compile_kind":0}
